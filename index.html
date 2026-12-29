@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Cost &amp; Timeline Estimator — Quote Freelance Projects With Confidence by CreatorLab Tools</title>
+  <meta name="description" content="Estimate freelance project cost and timeline: phase breakdown hours, Basic/Pro/Enterprise package pricing from your hourly rate, revisions and rush fees, plus a client quote message. Demo in English + Bangla, bring your own Gemini or OpenAI key for any language." />
+  <meta name="keywords" content="project cost estimator, freelance project quote calculator, project timeline estimator, freelance package pricing, agency quote tool, creator tools" />
+  <meta property="og:title" content="Project Cost &amp; Timeline Estimator by CreatorLab Tools" />
+  <meta property="og:description" content="Phase hours, 3 package tiers, timeline &amp; a quote message. Demo mode English + Bangla; bring your own Gemini/OpenAI key for any language." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff0000'/%3E%3Cpath d='M40 30l35 20-35 20z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Project Cost &amp; Timeline Estimator home">
+      <span class="play" aria-hidden="true">▶</span>
+      <span>Project Cost <strong>Estimator</strong></span>
+    </a>
+    <div class="top-actions">
+      <span id="modeBadge" class="badge badge-demo">🟡 Free Demo Mode</span>
+      <a class="buy-btn" href="https://creatorlabtools.gumroad.com/l/project-cost-estimator" target="_blank" rel="noopener">Get the source code — $19 once</a>
+      <button id="openSettings" class="btn btn-ghost" type="button">⚙ Settings / API Key</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">BY CREATORLAB TOOLS · FREELANCER / AGENCY · $19 SOURCE CODE</p>
+      <h1>What will this project <span>really cost?</span></h1>
+      <p class="sub">Enter the project type, features, complexity, your hourly rate, revisions and rush level — get phase-by-phase hours, Basic / Pro / Enterprise package prices calculated locally, a timeline, and a ready-to-send quote message.</p>
+      <a class="buy-btn" href="https://creatorlabtools.gumroad.com/l/project-cost-estimator" target="_blank" rel="noopener">Get Project Cost Estimator source code — $19 once on Gumroad →</a>
+    </section>
+    <section class="panel" aria-labelledby="generatorTitle">
+      <h2 id="generatorTitle" class="sr-only">Project Cost &amp; Timeline Estimator</h2>
+      <form id="generatorForm">
+        <div class="grid">
+          <label class="field"><span>Project type</span>
+            <select id="projectType"><option value="Landing page">Landing page</option><option value="Business website">Business website</option><option value="E-commerce store">E-commerce store</option><option value="Brand identity">Brand identity</option><option value="Logo design">Logo design</option><option value="Video editing project">Video editing project</option><option value="Social media design pack">Social media design pack</option><option value="Web app / SaaS MVP">Web app / SaaS MVP</option><option value="Mobile app">Mobile app</option><option value="Other project">Other project</option></select></label>
+          <label class="field" style="grid-column:1/-1"><span>Features / scope (one per line) *</span>
+            <textarea id="features" rows="5" maxlength="6000" placeholder="e.g.
+Home page
+Booking form
+Online payments
+Admin dashboard" required></textarea><small>One feature per line — each adds estimated hours.</small></label>
+          <label class="field"><span>Complexity</span>
+            <select id="complexity"><option value="Simple">Simple</option><option value="Standard">Standard</option><option value="Complex">Complex</option><option value="Very complex">Very complex</option></select></label>
+          <label class="field"><span>Your hourly rate *</span>
+            <input id="hourlyRate" type="text" maxlength="300" placeholder="e.g. 40" required /></label>
+          <label class="field"><span>Currency</span>
+            <select id="currency"><option value="USD">USD — US Dollar ($)</option><option value="EUR">EUR — Euro (€)</option><option value="GBP">GBP — British Pound (£)</option><option value="BDT">BDT — Bangladeshi Taka (৳)</option><option value="INR">INR — Indian Rupee (₹)</option><option value="AUD">AUD — Australian Dollar (A$)</option><option value="CAD">CAD — Canadian Dollar (C$)</option><option value="AED">AED — UAE Dirham</option><option value="PKR">PKR — Pakistani Rupee (Rs)</option><option value="PHP">PHP — Philippine Peso (₱)</option></select></label>
+          <label class="field"><span>Revision rounds included</span>
+            <input id="revisions" type="text" maxlength="300" placeholder="e.g. 2" /></label>
+          <label class="field"><span>Rush level</span>
+            <select id="rush"><option value="No rush (normal timeline)">No rush (normal timeline)</option><option value="Rush / priority (+25%)">Rush / priority (+25%)</option><option value="Urgent — 48-72 hours (+50%)">Urgent — 48-72 hours (+50%)</option></select></label>
+          <label class="field"><span>Language</span>
+            <select id="language"><option value="English">English</option><option value="Bangla">Bangla</option><option value="Hindi">Hindi</option><option value="Spanish">Spanish</option><option value="Arabic">Arabic</option><option value="Portuguese">Portuguese</option><option value="French">French</option><option value="German">German</option><option value="Indonesian">Indonesian</option><option value="Urdu">Urdu</option><option value="Turkish">Turkish</option><option value="Russian">Russian</option></select></label>
+          <label class="field"><span>Tone</span>
+            <select id="tone"><option value="Friendly &amp; professional">Friendly &amp; professional</option><option value="Confident &amp; direct">Confident &amp; direct</option><option value="Warm &amp; casual">Warm &amp; casual</option><option value="Formal">Formal</option></select></label>
+        </div>
+        <div class="samples" aria-label="Examples">
+          <span>Try:</span>
+          <button type="button" class="chip" data-sample="0">Website $40/h</button>
+          <button type="button" class="chip" data-sample="1">E-commerce rush</button>
+          <button type="button" class="chip" data-sample="2">Bangla brand ৳</button>
+        </div>
+        <div class="mode-row">
+          <span id="modeBadge2" class="badge badge-demo">🟡 Free Demo Mode</span>
+          <span class="fineprint" style="margin:0">Add your Gemini/OpenAI key in Settings to switch to Live AI.</span>
+        </div>
+        <button id="generateBtn" class="btn btn-primary" type="submit">Estimate My Project →</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+        <p class="fineprint">No API key? Demo mode calculates instantly (English + Bangla). Add your own Gemini or OpenAI key in Settings and the quote wording can be written in any language — English, Bangla, Hindi, Spanish, Arabic, Portuguese, French and more. Hours and prices are always calculated locally from your inputs. Estimates only — lock scope before confirming a fixed price.</p>
+      </form>
+    </section>
+    <section id="resultsSection" class="results hidden" aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle">Your project estimate</h2>
+          <p id="resultsMeta">Recommend the Pro package first. Basic is the floor, Enterprise is the anchor.</p>
+        </div>
+        <div class="results-actions">
+          <button id="regenerate" class="btn btn-ghost" type="button">↻ Regenerate</button>
+          <button id="copyAll" class="btn btn-ghost" type="button">Copy full report</button>
+          <button id="downloadTxt" class="btn btn-ghost" type="button">Download .txt</button>
+        </div>
+      </div>
+      <div id="results" class="pack-grid"></div>
+      <p class="fineprint">Estimates only, calculated locally from your scope, complexity and hourly rate. Actual hours vary; lock the scope in writing before confirming a fixed price. No income or client acceptance is guaranteed.</p>
+    </section>
+    <section class="features">
+      <article><h3>Three options, not one price</h3><p>Basic / Pro / Enterprise tiers turn a yes/no quote into a choice — and Pro usually wins.</p></article>
+      <article><h3>Hours you can defend</h3><p>Phase-by-phase breakdown shows exactly where time goes: discovery, design, build, revisions, launch.</p></article>
+      <article><h3>Your key, your control</h3><p>Bring your own Gemini or OpenAI key. No account, no subscription, no server storing your key. Demo mode works instantly.</p></article>
+    </section>
+    <section class="more-tools" aria-labelledby="moreToolsTitle">
+      <h2 id="moreToolsTitle">More Creator Tools</h2>
+      <p>Simple AI tools for creators and freelancers — one-time payment or free, no subscriptions, you own the source code.</p>
+      <div class="tool-grid">
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/kpjxpf" target="_blank" rel="noopener">
+          <strong>Sponsorship Pitch Email Maker</strong><span>Pitch emails, follow-ups and a media kit for brand deals.</span><em>Source code · $19 once →</em></a>
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/creator-content-planner" target="_blank" rel="noopener">
+          <strong>30-Day Creator Content Planner</strong><span>A month of daily YouTube &amp; Shorts ideas from one topic.</span><em>Source code · $22 once →</em></a>
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/ymngmx" target="_blank" rel="noopener">
+          <strong>TubeTitle Pro</strong><span>10 YouTube titles with CTR score estimates from one topic.</span><em>Source code · $19 once →</em></a>
+      </div>
+      <p class="fineprint">Browse everything, including free downloads, at the <a href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">CreatorLab Tools store</a>.</p>
+    </section>
+  </main>
+  <footer>
+    Project Cost &amp; Timeline Estimator · A tool by
+    <a href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">CreatorLab Tools</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/kpjxpf" target="_blank" rel="noopener">Sponsorship Pitch Maker</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/creator-content-planner" target="_blank" rel="noopener">Content Planner</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/ymngmx" target="_blank" rel="noopener">TubeTitle Pro</a>
+  </footer>
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Settings / API Key</h2>
+        <button id="closeSettings" class="icon-btn" type="button" aria-label="Close settings">×</button>
+      </div>
+      <p class="muted">Your key is saved only in this browser's localStorage and is sent directly to the provider you choose. Never share your key with anyone. The badge in the header shows 🟢 Live AI Active when a key is saved, or 🟡 Free Demo Mode when it is not.</p>
+      <label class="field"><span>AI provider</span>
+        <select id="provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select></label>
+      <label class="field"><span>API key</span>
+        <span class="key-row">
+          <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key" />
+          <button id="toggleKey" class="btn btn-ghost" type="button">Show</button>
+        </span></label>
+      <label class="field"><span>Model (advanced)</span>
+        <input id="model" type="text" autocomplete="off" />
+        <small id="modelHint">Default: gemini-2.5-flash (falls back to gemini-1.5-flash if unavailable). Change only if your provider account uses a different model.</small></label>
+      <div class="modal-actions">
+        <button id="clearKey" class="btn btn-danger-ghost" type="button">Remove key</button>
+        <button id="saveSettings" class="btn btn-primary" type="button">Save settings</button>
+      </div>
+      <p id="settingsStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="fineprint">Get a free Gemini key from Google AI Studio (aistudio.google.com → Get API key), or an OpenAI key from the OpenAI platform. Provider usage charges, if any, are billed by that provider to your account.</p>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
